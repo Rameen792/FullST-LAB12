@@ -6,7 +6,7 @@ body {
   margin: 0;
   padding: 12px;
   font-family: Arial, sans-serif;
-  background: #f2f7f4;
+  background: #f0f5f9;
   color: #24352d;
 }
 
@@ -22,7 +22,7 @@ body {
 
 h1 {
   text-align: center;
-  color: #16865b;
+  color: steelblue;
   font-size: 34px;
   margin: 5px 0;
 }
@@ -41,7 +41,7 @@ h2 {
 }
 
 .money {
-  background: #e4f6ec;
+  background: #e8f1f8;
   padding: 15px;
   border-radius: 12px;
   text-align: center;
@@ -59,7 +59,7 @@ h2 {
 }
 
 .money p {
-  color: #52715f;
+  color: #4a6580;
   font-size: 15px;
   margin: 3px;
 }
@@ -79,8 +79,8 @@ input {
 }
 
 input:focus {
-  border-color: #16865b;
-  box-shadow: 0 0 0 3px #16865b18;
+  border-color: steelblue;
+  box-shadow: 0 0 0 3px #4682b418;
 }
 
 .buttons {
@@ -94,7 +94,7 @@ button {
   padding: 11px;
   border: none;
   border-radius: 8px;
-  background: #16865b;
+  background: steelblue;
   color: white;
   font-size: 15px;
   font-weight: 600;
@@ -102,12 +102,12 @@ button {
 }
 
 button:hover {
-  background: #106b47;
+  background: #36648b;
 }
 
 .message {
   text-align: center;
-  color: #16865b;
+  color: steelblue;
   font-weight: bold;
   font-size: 14px;
   min-height: 15px;
@@ -128,13 +128,13 @@ th, td {
 }
 
 th {
-  background: #16865b;
+  background: steelblue;
   color: white;
   font-weight: 600;
 }
 
 tr:hover td {
-  background: #f4faf6;
+  background: #f2f7fb;
 }
 
 @media (max-width: 600px) {

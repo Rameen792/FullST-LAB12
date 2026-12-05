@@ -42,7 +42,7 @@ function App() {
     }
 
     setGlasses(String(data.glasses));
-    setMessage(`${data.name}: ${data.glasses} glasses`);
+    setMessage(`${data.name}: ${data.glasses} glasses, Rs. ${data.money}`);
   }
 
   async function addSale() {

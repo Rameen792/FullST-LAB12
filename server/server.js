@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import { MongoClient } from "mongodb";
@@ -6,6 +5,7 @@ import { MongoClient } from "mongodb";
 const app = express();
 const PORT = 3000;
 const PRICE = 49;
+const ROLL = 247249;
 
 app.use(cors());
 app.use(express.json());
@@ -21,50 +21,44 @@ async function getMoney() {
 
 app.get("/glasses", async (req, res) => {
   const sales = await collection.find().toArray();
-  res.json({ sales, money: await getMoney(), price: PRICE });
+  res.json({ roll: ROLL, sales, money: await getMoney(), price: PRICE });
 });
 
 app.get("/glasses/:name", async (req, res) => {
   const sale = await collection.findOne({ name: req.params.name });
 
   if (!sale) {
-    return res.status(404).json({ message: "That name is not at the stall." });
+    return res.status(404).json({ roll: ROLL, message: "That name is not at the stall." });
   }
 
-  res.json(sale);
+  res.json({ ...sale, money: sale.glasses * PRICE });
 });
 
 app.post("/glasses", async (req, res) => {
   const { name, glasses } = req.body;
 
   if (!name?.trim()) {
-    return res.status(400).json({ message: "Type a name." });
+    return res.status(400).json({ roll: ROLL, message: "Type a name." });
   }
 
-  if (!Number.isInteger(glasses) || glasses < 0) {
-    return res.status(400).json({ message: "Type a number." });
-  }
-
-  const existing = await collection.findOne({ name: name.trim() });
-
-  if (existing) {
-    return res.status(400).json({ message: "Name already exists." });
+  if (!Number.isInteger(glasses) || glasses < 1) {
+    return res.status(400).json({ roll: ROLL, message: "Type a number." });
   }
 
   await collection.insertOne({
     name: name.trim(),
     glasses,
-    roll: 247249
+    roll: ROLL
   });
 
-  res.json({ message: "Sale added.", money: await getMoney() });
+  res.status(201).json({ roll: ROLL, message: "Sale added.", money: await getMoney() });
 });
 
 app.put("/glasses/:name", async (req, res) => {
   const { glasses } = req.body;
 
-  if (!Number.isInteger(glasses) || glasses < 0) {
-    return res.status(400).json({ message: "Type a number." });
+  if (!Number.isInteger(glasses) || glasses < 1) {
+    return res.status(400).json({ roll: ROLL, message: "Type a number." });
   }
 
   const result = await collection.updateOne(
@@ -73,20 +67,20 @@ app.put("/glasses/:name", async (req, res) => {
   );
 
   if (!result.matchedCount) {
-    return res.status(404).json({ message: "That name is not at the stall." });
+    return res.status(404).json({ roll: ROLL, message: "That name is not at the stall." });
   }
 
-  res.json({ message: "Sale updated.", money: await getMoney() });
+  res.json({ roll: ROLL, message: "Sale updated.", money: await getMoney() });
 });
 
 app.delete("/glasses/:name", async (req, res) => {
   const result = await collection.deleteOne({ name: req.params.name });
 
   if (!result.deletedCount) {
-    return res.status(404).json({ message: "That name is not at the stall." });
+    return res.status(404).json({ roll: ROLL, message: "That name is not at the stall." });
   }
 
-  res.json({ message: "Sale removed.", money: await getMoney() });
+  res.json({ roll: ROLL, message: "Sale removed.", money: await getMoney() });
 });
 
 async function startServer() {
