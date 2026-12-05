@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  background: #f2f7f4;
+  color: #24352d;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 8px auto;
+  padding: 22px 38px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px #00000012;
+}
+
+h1 {
+  text-align: center;
+  color: #16865b;
+  font-size: 34px;
+  margin: 5px 0;
+}
+
+h2 {
+  text-align: center;
+  font-size: 23px;
+  margin: 20px 0 12px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 16px;
+  margin: 5px 0 18px;
+}
+
+.money {
+  background: #e4f6ec;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 15px 0 22px;
+}
+
+.money h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.money h1 {
+  font-size: 40px;
+  margin: 3px;
+}
+
+.money p {
+  color: #52715f;
+  font-size: 15px;
+  margin: 3px;
+}
+
+.form {
+  margin: 15px 0 22px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #16865b;
+  box-shadow: 0 0 0 3px #16865b18;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #16865b;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #106b47;
+}
+
+.message {
+  text-align: center;
+  color: #16865b;
+  font-weight: bold;
+  font-size: 14px;
+  min-height: 15px;
+  margin: 8px 0 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: #16865b;
+  color: white;
+  font-weight: 600;
+}
+
+tr:hover td {
+  background: #f4faf6;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 18px 12px;
+  }
+
+  .buttons {
+    gap: 6px;
+  }
+
+  button {
+    padding: 10px 5px;
+    font-size: 13px;
+  }
+}
